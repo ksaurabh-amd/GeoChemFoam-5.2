@@ -112,9 +112,9 @@ int main(int argc, char *argv[])
 		dimensionedScalar("clip",dimVolume,0.0)
 	);	
 
-	volScalarField coordz=mesh.C().component(2);
-        volScalarField coordy=mesh.C().component(1);
-        volScalarField coordx=mesh.C().component(0);
+	volScalarField coordz(mesh.C().component(2));
+        volScalarField coordy(mesh.C().component(1));
+        volScalarField coordx(mesh.C().component(0));
 
 
 	forAll(mesh.cells(),j) 
@@ -176,12 +176,12 @@ int main(int argc, char *argv[])
 
         dimensionedScalar deltaN = 1e-13/pow(average(mesh.V()), 1.0/3.0);
 
-        volVectorField gradEps = fvc::grad(eps0);
-        surfaceVectorField gradEpsf = fvc::interpolate(gradEps);
-        surfaceVectorField nEpsv = -gradEpsf/(mag(gradEpsf) + deltaN);
-        surfaceScalarField  nEpsf = nEpsv & mesh.Sf();
+        volVectorField gradEps(fvc::grad(eps0));
+        surfaceVectorField gradEpsf(fvc::interpolate(gradEps));
+        surfaceVectorField nEpsv(-gradEpsf/(mag(gradEpsf) + deltaN));
+        surfaceScalarField  nEpsf(nEpsv & mesh.Sf());
 
-        surfaceScalarField eps_f = upwind<scalar>(mesh, -nEpsf).interpolate(eps0);
+        surfaceScalarField eps_f(upwind<scalar>(mesh, -nEpsf).interpolate(eps0));
 
         volScalarField aSurf0
         (

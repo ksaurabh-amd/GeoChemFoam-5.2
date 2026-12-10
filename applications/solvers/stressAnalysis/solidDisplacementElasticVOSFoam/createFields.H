@@ -62,24 +62,24 @@ surfaceVectorField snGradDcorr
 snGradDcorr.setOriented(true);
 
 //volume fraction of solid
-volScalarField epsSolid = 1 - eps;
+volScalarField epsSolid(1 - eps);
 
 //Flux of gradient epsSolid - for immersed boundary term
 surfaceScalarField phiEpsS(1/fvc::interpolate(epsSolid+1e-30)*fvc::snGrad(epsSolid)*mesh.magSf());
 
 //fluid pressure stress
-volVectorField Psigma = fvc::reconstruct(fvc::interpolate(p)/fvc::interpolate(rho)/fvc::interpolate(eps+1e-30)*fvc::snGrad(eps)*mesh.magSf());
+volVectorField Psigma(fvc::reconstruct(fvc::interpolate(p)/fvc::interpolate(rho)/fvc::interpolate(eps+1e-30)*fvc::snGrad(eps)*mesh.magSf()));
 
 //Interface localisation (upwind to keep it in fluid cells)
-surfaceScalarField fluxDirSolid = fvc::snGrad(epsSolid)*mesh.magSf();
-surfaceScalarField epsSolidUp = upwind<scalar>(mesh,fluxDirSolid).interpolate(epsSolid);
-surfaceScalarField deltaI = (1-epsSolidUp/(epsSolidUp+1e-30))*fvc::interpolate(epsSolid)/fvc::interpolate(epsSolid+1e-30);
+surfaceScalarField fluxDirSolid(fvc::snGrad(epsSolid)*mesh.magSf());
+surfaceScalarField epsSolidUp(upwind<scalar>(mesh,fluxDirSolid).interpolate(epsSolid));
+surfaceScalarField deltaI((1-epsSolidUp/(epsSolidUp+1e-30))*fvc::interpolate(epsSolid)/fvc::interpolate(epsSolid+1e-30));
 
 volTensorField gradD(fvc::grad(D));
 
 //Displacement interpolated on face + immersed boundary correction
-surfaceScalarField deltaXS = sign(fvc::snGrad(eps))*mag(mesh.delta())/2;
-surfaceVectorField DS = fvc::interpolate(D)/fvc::interpolate(epsSolid+1e-30)+snGradDcorr*deltaXS;
+surfaceScalarField deltaXS(sign(fvc::snGrad(eps))*mag(mesh.delta())/2);
+surfaceVectorField DS(fvc::interpolate(D)/fvc::interpolate(epsSolid+1e-30)+snGradDcorr*deltaXS);
 //gradient displacement at cell center
 volTensorField gradDS(epsSolid*fvc::grad(DS));
 
@@ -95,13 +95,13 @@ forAll(mesh.boundary(), patchi)
 }
 
 //surface gradient of displacement with immersed boundary correction
-surfaceVectorField snGradDS = fvc::snGrad(D) - fvc::snGrad(epsSolid)*fvc::interpolate(D)/fvc::interpolate(epsSolid+1e-30)+snGradDcorr;
+surfaceVectorField snGradDS(fvc::snGrad(D) - fvc::snGrad(epsSolid)*fvc::interpolate(D)/fvc::interpolate(epsSolid+1e-30)+snGradDcorr);
 
 //gradient displacement at face center
-surfaceTensorField gradDSf = fvc::interpolate(epsSolid*gradDS)/fvc::interpolate(epsSolid+1e-30);
+surfaceTensorField gradDSf(fvc::interpolate(epsSolid*gradDS)/fvc::interpolate(epsSolid+1e-30));
 
 //correction to keep grad=snGrad in the direction of Sf
-surfaceVectorField nf = mesh.Sf()/mesh.magSf();
+surfaceVectorField nf(mesh.Sf()/mesh.magSf());
 gradDSf = gradDSf + nf*(snGradDS - (nf&gradDSf));
 
 Info<< "Calculating stress field sigmaD\n" << endl;
@@ -134,7 +134,7 @@ surfaceSymmTensorField sigmaDf
 
 
 //Stress flux
-surfaceVectorField Fsigma = mesh.Sf() & sigmaDf;
+surfaceVectorField Fsigma(mesh.Sf() & sigmaDf);
 
 #include "correctStressBoundary.H"
 

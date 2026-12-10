@@ -50,13 +50,13 @@ template<class MixtureType1, class MixtureType2>
 void Foam::twoPhaseMultiComponentTransferMixture<MixtureType1,MixtureType2>::correct()
 {
     //calculate alpha downwind
-    surfaceScalarField fluxDir = fvc::snGrad(alpha1_)*mesh_.magSf();
-    surfaceScalarField alphaUp = upwind<scalar>(mesh_,fluxDir).interpolate(alpha1_);
-    surfaceScalarField alphaDown = downwind<scalar>(mesh_,fluxDir).interpolate(alpha1_);
-    surfaceScalarField alphaf    = fvc::interpolate(alpha1_);
+    surfaceScalarField fluxDir(fvc::snGrad(alpha1_)*mesh_.magSf());
+    surfaceScalarField alphaUp(upwind<scalar>(mesh_,fluxDir).interpolate(alpha1_));
+    surfaceScalarField alphaDown(downwind<scalar>(mesh_,fluxDir).interpolate(alpha1_));
+    surfaceScalarField alphaf(fvc::interpolate(alpha1_));
 
     //sum of phase mass fraction
-    surfaceScalarField sumX = 1-max(alphaf,alphaDown-alphaUp);
+    surfaceScalarField sumX(1-max(alphaf,alphaDown-alphaUp));
     //surfaceScalarField sumX = 1-alphaDown;
 
     //Re-initialize transfer flux
@@ -95,7 +95,7 @@ void Foam::twoPhaseMultiComponentTransferMixture<MixtureType1,MixtureType2>::cor
     //Compute flux
 	Mflux_ = fvc::div(phiD_*alphaDown)-alpha1_*fvc::div(phiD_);
 
-    volScalarField alpha2 = 1-alpha1_;
+    volScalarField alpha2(1-alpha1_);
 
 	//compute Yi1 and Yi2
 	forAll(species_, i)

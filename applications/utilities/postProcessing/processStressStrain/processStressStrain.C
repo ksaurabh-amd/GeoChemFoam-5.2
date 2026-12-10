@@ -254,9 +254,9 @@ int main(int argc, char *argv[])
                 );
 
 
-                volScalarField coordz=mesh.C().component(2);
-                volScalarField coordy=mesh.C().component(1);
-                volScalarField coordx=mesh.C().component(0);
+                volScalarField coordz(mesh.C().component(2));
+                volScalarField coordy(mesh.C().component(1));
+                volScalarField coordx(mesh.C().component(0));
 
                 forAll(mesh.cells(),j)
                 {
@@ -295,7 +295,7 @@ int main(int argc, char *argv[])
                     mesh
                 );
 
-                volScalarField epsSolid = 1-eps;
+                volScalarField epsSolid(1-eps);
                 poro = (1.0-epsSolid.weightedAverage(clip).value()*gSum(clip)/(x2-x1)/(y2-y1)/(z2-z1));
 
                 volSymmTensorField sigmaD
@@ -312,38 +312,38 @@ int main(int argc, char *argv[])
                     dimensionedSymmTensor("sigmaD",dimPressure/dimDensity,symmTensor::zero)
                 );
 
-                volSymmTensorField sigma = rho*sigmaD;
+                volSymmTensorField sigma(rho*sigmaD);
 
-                volScalarField sigmaxx = sigma.component(symmTensor::XX);
-                volScalarField sigmayy = sigma.component(symmTensor::YY);
-                volScalarField sigmazz = sigma.component(symmTensor::ZZ);
+                volScalarField sigmaxx(sigma.component(symmTensor::XX));
+                volScalarField sigmayy(sigma.component(symmTensor::YY));
+                volScalarField sigmazz(sigma.component(symmTensor::ZZ));
 
-                volScalarField Dx = D.component(0);
-                volScalarField Dy = D.component(1);
-                volScalarField Dz = D.component(2);
+                volScalarField Dx(D.component(0));
+                volScalarField Dy(D.component(1));
+                volScalarField Dz(D.component(2));
 
-                scalarField vol = mesh.V();
+                scalarField vol(mesh.V());
 
                 const fvPatchScalarField& DRight = Dx.boundaryField()[rightPatchID];
                 const fvPatchScalarField& DLeft  = Dx.boundaryField()[leftPatchID];
-                scalarField magSfRight = DRight.patch().magSf();
-                scalarField magSfLeft  = DLeft.patch().magSf();
+                scalarField magSfRight(DRight.patch().magSf());
+                scalarField magSfLeft(DLeft.patch().magSf());
 		const vectorField& CfR = mesh.Cf().boundaryField()[rightPatchID];
                 const vectorField& CfL = mesh.Cf().boundaryField()[leftPatchID];
 		Lx=gMax(CfR.component(0))-gMin(CfL.component(0));
 
                 const fvPatchScalarField& DTop     = Dy.boundaryField()[topPatchID];
                 const fvPatchScalarField& DBottom  = Dy.boundaryField()[bottomPatchID];
-                scalarField magSfTop     = DTop.patch().magSf();
-                scalarField magSfBottom  = DBottom.patch().magSf();
+                scalarField magSfTop(DTop.patch().magSf());
+                scalarField magSfBottom(DBottom.patch().magSf());
                 const vectorField& CfT = mesh.Cf().boundaryField()[topPatchID];
                 const vectorField& CfB = mesh.Cf().boundaryField()[bottomPatchID];
                 Ly=gMax(CfT.component(1))-gMin(CfB.component(1));
 
                 const fvPatchScalarField& DBack = Dz.boundaryField()[backPatchID];
                 const fvPatchScalarField& DFront  = Dz.boundaryField()[frontPatchID];
-                scalarField magSfBack   = DBack.patch().magSf();
-                scalarField magSfFront  = DFront.patch().magSf();
+                scalarField magSfBack(DBack.patch().magSf());
+                scalarField magSfFront(DFront.patch().magSf());
 		const vectorField& CfD = mesh.Cf().boundaryField()[backPatchID];
                 const vectorField& CfF = mesh.Cf().boundaryField()[frontPatchID];
                 Lz=gMax(CfD.component(2))-gMin(CfF.component(2));

@@ -30,7 +30,7 @@ License
 void Foam::diffInterfaceProperties::calculateEta()
 {
     //free mixture energy demsity
-    volScalarField psi =C_*C_*C_-C_;
+    volScalarField psi(C_*C_*C_-C_);
 
     //chemical potential
     eta_ = psi-sqr(eps_)*fvc::laplacian(C_);

@@ -98,7 +98,7 @@ int main(int argc, char *argv[])
 
                 if (solidPatchID>-1)
                 {
-		    scalarField magSfSolid  = mesh.boundary()[solidPatchID].magSf();
+		    scalarField magSfSolid(mesh.boundary()[solidPatchID].magSf());
 
 		    a = gSum(magSfSolid);
                 }

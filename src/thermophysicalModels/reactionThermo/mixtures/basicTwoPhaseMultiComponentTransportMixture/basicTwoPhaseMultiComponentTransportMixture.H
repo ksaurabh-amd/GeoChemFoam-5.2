@@ -169,7 +169,7 @@ public:
         // calculate and return mean diffusion coefficient
         surfaceScalarField DmY(const label i) const
         {
-            return fvc::interpolate(D1Y_[i]*alpha1_+HY_[i]*D2Y_[i]*(1-alpha1_))/fvc::interpolate(alpha1_+HY_[i]*(1-alpha1_));
+            return surfaceScalarField(fvc::interpolate(D1Y_[i]*alpha1_+HY_[i]*D2Y_[i]*(1-alpha1_))/fvc::interpolate(alpha1_+HY_[i]*(1-alpha1_)));
         } 
 
         //calculate and return the henry transfer flux

@@ -129,7 +129,7 @@ void Foam::reactiveSurfaceConcentrationMixedFvPatchScalarField::updateCoeffs()
     dimensionedScalar D("D",subdict);
 
 
-    scalarField lambda = scoeff_*k_/D.value()/(this->patch().deltaCoeffs());
+    scalarField lambda(scoeff_*k_/D.value()/(this->patch().deltaCoeffs()));
 
     valueFraction() = lambda/(lambda + 1);
 

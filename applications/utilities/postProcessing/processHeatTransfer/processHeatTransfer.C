@@ -134,9 +134,9 @@ int main(int argc, char *argv[])
                         dimensionedScalar("clip",dimVolume,0.0)
                 );
 
-                volScalarField coordz=mesh.C().component(2);
-                volScalarField coordy=mesh.C().component(1);
-                volScalarField coordx=mesh.C().component(0);
+                volScalarField coordz(mesh.C().component(2));
+                volScalarField coordy(mesh.C().component(1));
+                volScalarField coordx(mesh.C().component(0));
 
 
                forAll(mesh.cells(),j)
@@ -187,7 +187,7 @@ int main(int argc, char *argv[])
 			eps0
 		);
 
-		volScalarField eps2 = 1-eps;
+		volScalarField eps2(1-eps);
 
                 volScalarField T
                 (
@@ -207,7 +207,7 @@ int main(int argc, char *argv[])
 
                 scalar Ts = T.weightedAverage(eps2*clip).value();
 
- 	        surfaceScalarField D= fvc::interpolate(eps*DTf+(1-eps)*DTs);
+ 	        surfaceScalarField D(fvc::interpolate(eps*DTf+(1-eps)*DTs));
                 if (diffusionModel=="arithmetic")
                 {
                     //nothing to do
@@ -223,15 +223,15 @@ int main(int argc, char *argv[])
                     << abort(FatalError);
                 }
             
-                surfaceScalarField phiD = D*fvc::snGrad(T)*mesh.magSf();
+                surfaceScalarField phiD(D*fvc::snGrad(T)*mesh.magSf());
 
-                surfaceScalarField epsf = fvc::interpolate(eps);
+                surfaceScalarField epsf(fvc::interpolate(eps));
  
-                volScalarField F = fvc::div(phiD*epsf)-eps*fvc::div(phiD);
+                volScalarField F(fvc::div(phiD*epsf)-eps*fvc::div(phiD));
 
                 scalar HT = F.weightedAverage(clip).value();
 
-                volScalarField gEps = mag(fvc::grad(eps));
+                volScalarField gEps(mag(fvc::grad(eps)));
 
                 scalar A = gEps.weightedAverage(clip).value();
 

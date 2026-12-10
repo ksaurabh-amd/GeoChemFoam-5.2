@@ -145,23 +145,23 @@ Foam::basicTwoPhaseMultiComponentTransportMixture::~basicTwoPhaseMultiComponentT
 //calculate and return the henry transfer flux
 surfaceScalarField Foam::basicTwoPhaseMultiComponentTransportMixture::phiH(const label i) const
 {
-    return DmY(i)*(1-HY_[i])/fvc::interpolate((alpha1_+HY_[i]*(1-alpha1_)))*fvc::snGrad(alpha1_)*mesh_.magSf();
+    return surfaceScalarField(DmY(i)*(1-HY_[i])/fvc::interpolate((alpha1_+HY_[i]*(1-alpha1_)))*fvc::snGrad(alpha1_)*mesh_.magSf());
 }
 
 //calculate and return the upwind henry transfer flux
 surfaceScalarField Foam::basicTwoPhaseMultiComponentTransportMixture::phiHUp(const label i) const
 {
-    surfaceScalarField fluxDir = fvc::snGrad(alpha1_)*mesh_.magSf();
-	surfaceScalarField alphaUp = upwind<scalar>(mesh_,fluxDir).interpolate(alpha1_);
-    return DmY(i)/(alphaUp+(1-alphaUp)*HY_[i])*fvc::snGrad(alpha1_)*mesh_.magSf();
+    surfaceScalarField fluxDir(fvc::snGrad(alpha1_)*mesh_.magSf());
+	surfaceScalarField alphaUp(upwind<scalar>(mesh_,fluxDir).interpolate(alpha1_));
+    return surfaceScalarField(DmY(i)/(alphaUp+(1-alphaUp)*HY_[i])*fvc::snGrad(alpha1_)*mesh_.magSf());
 }
 
 //calculate and return the downwind henry transfer flux
 surfaceScalarField Foam::basicTwoPhaseMultiComponentTransportMixture:: phiHDown(const label i) const
 {
-    surfaceScalarField fluxDir = fvc::snGrad(alpha1_)*mesh_.magSf();
-	surfaceScalarField alphaDown = downwind<scalar>(mesh_,fluxDir).interpolate(alpha1_);
-    return -HY_[i]*DmY(i)/(alphaDown+(1-alphaDown)*HY_[i])*fvc::snGrad(alpha1_)*mesh_.magSf();
+    surfaceScalarField fluxDir(fvc::snGrad(alpha1_)*mesh_.magSf());
+	surfaceScalarField alphaDown(downwind<scalar>(mesh_,fluxDir).interpolate(alpha1_));
+    return surfaceScalarField(-HY_[i]*DmY(i)/(alphaDown+(1-alphaDown)*HY_[i])*fvc::snGrad(alpha1_)*mesh_.magSf());
 
 }
 
@@ -169,24 +169,24 @@ surfaceScalarField Foam::basicTwoPhaseMultiComponentTransportMixture:: phiHDown(
 surfaceScalarField Foam::basicTwoPhaseMultiComponentTransportMixture::compressionCoeff(const label i)
 {
     //Direction of interfacial flux
-    surfaceScalarField fluxDir = fvc::snGrad(alpha1_)*mesh_.magSf();
+    surfaceScalarField fluxDir(fvc::snGrad(alpha1_)*mesh_.magSf());
 
     //upwind and downwind alpha1
-	surfaceScalarField alphaUp = upwind<scalar>(mesh_,fluxDir).interpolate(alpha1_);
-	surfaceScalarField alphaDown = downwind<scalar>(mesh_,fluxDir).interpolate(alpha1_);
+	surfaceScalarField alphaUp(upwind<scalar>(mesh_,fluxDir).interpolate(alpha1_));
+	surfaceScalarField alphaDown(downwind<scalar>(mesh_,fluxDir).interpolate(alpha1_));
 
     //upwind and downwnd Yi
-    surfaceScalarField YiUp   = upwind<scalar>(mesh_,fluxDir).interpolate(Y_[i]);
-    surfaceScalarField YiDown = downwind<scalar>(mesh_,fluxDir).interpolate(Y_[i]);
+    surfaceScalarField YiUp(upwind<scalar>(mesh_,fluxDir).interpolate(Y_[i]));
+    surfaceScalarField YiDown(downwind<scalar>(mesh_,fluxDir).interpolate(Y_[i]));
     
     dimensionedScalar sgn = sign(max(alphaDown*YiDown)-max((1-alphaUp)*YiUp));
 
     //normal compression coefficient
-    surfaceScalarField deltaYi1 = max(-max(Y_[i]),min(max(Y_[i]),(YiDown-YiUp)/(alphaDown-alphaUp+1e-4)));
+    surfaceScalarField deltaYi1(max(-max(Y_[i]),min(max(Y_[i]),(YiDown-YiUp)/(alphaDown-alphaUp+1e-4))));
     
     //standard compression coefficient
-    surfaceScalarField deltaYi2 = max(-max(Y_[i]),min(max(Y_[i]),YiDown/(alphaDown+(1-alphaDown)*HY_[i])-HY_[i]*YiUp/(alphaUp+(1-alphaUp)*HY_[i])));
+    surfaceScalarField deltaYi2(max(-max(Y_[i]),min(max(Y_[i]),YiDown/(alphaDown+(1-alphaDown)*HY_[i])-HY_[i]*YiUp/(alphaUp+(1-alphaUp)*HY_[i]))));
 
-    return sgn*max(mag(deltaYi1),mag(deltaYi2));
+    return surfaceScalarField(sgn*max(mag(deltaYi1),mag(deltaYi2)));
 
 }

@@ -4,23 +4,23 @@
     {
         dimensionedScalar Mws = speciesMixture.Mws(j);
         dimensionedScalar rhos = speciesMixture.rhos(j);
-        volScalarField Rj = speciesMixture.Rate(j);
-        volScalarField wsj = 1-eps;
+        volScalarField Rj(speciesMixture.Rate(j));
+        volScalarField wsj(1-eps);
         forAll(kineticPhases,k)
         {
             if (kineticPhaseReactions[j]==kineticPhases[k])
             {
-                volScalarField ws    = speciesMixture.Ws(k);
-                volScalarField omega = speciesMixture.omega(k);
+                volScalarField ws(speciesMixture.Ws(k));
+                volScalarField omega(speciesMixture.omega(k));
                 Rj *= (1-omega);
                 wsj*=ws;
             }
         }
 
-        surfaceScalarField wsjf = fvc::interpolate(wsj)/(fvc::interpolate(1-eps+1e-15));
-        surfaceScalarField phiR = Mws/rhos*fvc::interpolate(Rj)*wsjf*nEpsf;
+        surfaceScalarField wsjf(fvc::interpolate(wsj)/(fvc::interpolate(1-eps+1e-15)));
+        surfaceScalarField phiR(Mws/rhos*fvc::interpolate(Rj)*wsjf*nEpsf);
 
-        surfaceScalarField phiREps = fvc::flux(phiR,eps,"div(phiR,eps)");
+        surfaceScalarField phiREps(fvc::flux(phiR,eps,"div(phiR,eps)"));
 
         R+=eps*fvc::div(phiR)-fvc::div(phiREps);
     }
@@ -35,25 +35,25 @@
 
         forAll(kineticPhaseReactions,j)
         {
-            volScalarField Rj = speciesMixture.Rate(j);
+            volScalarField Rj(speciesMixture.Rate(j));
             const scalarList& scoeffj = speciesMixture.scoeff(j);
         
             forAll(kineticPhases,k)
             {
                 if (kineticPhaseReactions[j]==kineticPhases[k])
                 {
-                    volScalarField omega = speciesMixture.omega(k);
+                    volScalarField omega(speciesMixture.omega(k));
                     Rj *= (1-omega);
                 }
             }
 
-            surfaceScalarField phiR = -scoeffj[i]*fvc::interpolate(Rj)*nEpsf;
+            surfaceScalarField phiR(-scoeffj[i]*fvc::interpolate(Rj)*nEpsf);
 
-            surfaceScalarField phiREps = scoeffj[i]*fvc::interpolate(Rj)*fvc::flux(-nEpsf,eps,"div(nEpsf,eps)");
+            surfaceScalarField phiREps(scoeffj[i]*fvc::interpolate(Rj)*fvc::flux(-nEpsf,eps,"div(nEpsf,eps)"));
             Ri += fvc::div(phiREps)-eps*fvc::div(phiR);
         }
 
-        volScalarField D = eps*DYi;
+        volScalarField D(eps*DYi);
                 
         while (simple.correctNonOrthogonal())
         {

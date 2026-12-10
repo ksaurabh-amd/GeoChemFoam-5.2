@@ -1,0 +1,40 @@
+# .bashrc for GeoChemFoam built against the OpenMP-offload OpenFOAM (MI300X, gfx942)
+
+GCFOAM_DIR=$HOME/work/GeoChemFoam-5.2
+GCFOAM_SRC=$GCFOAM_DIR/src
+GCFOAM_APPBIN=$GCFOAM_DIR/bin
+GCFOAM_LIBBIN=$GCFOAM_DIR/lib
+GCFOAM_TUTORIALS=$GCFOAM_DIR/tutorials
+GCFOAM_IMG=$GCFOAM_DIR/images
+GCFOAM_RUNS=$GCFOAM_DIR/runs
+
+# MEMO_SETUP_thera_MI300x.sh sources etc/bashrc relative to the OpenFOAM tree
+OPENFOAM_OMP_DIR=$HOME/work/openfoam-openmp
+pushd $OPENFOAM_OMP_DIR > /dev/null
+source ./MEMO_SETUP_thera_MI300x.sh
+popd > /dev/null
+
+export GCFOAM_DIR
+export GCFOAM_SRC
+export GCFOAM_APPBIN
+export GCFOAM_LIBBIN
+export GCFOAM_TUTORIALS
+export GCFOAM_IMG
+export GCFOAM_RUNS
+
+alias run='cd $GCFOAM_RUNS'
+
+export PATH=$PATH:$GCFOAM_APPBIN
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$GCFOAM_LIBBIN
+
+export PATH=$PATH:$MPI_ARCH_PATH/include
+
+#Third party software
+source $GCFOAM_DIR/ThirdParty/bashrc
+
+alias dir='cd $GCFOAM_DIR'
+alias src='cd $GCFOAM_DIR/src'
+alias app='cd $GCFOAM_DIR/applications'
+alias tut='cd $GCFOAM_DIR/tutorials'
+
+echo "GeoChemFoam-5.2 with OpenMP-offload OpenFOAM: WM_OPTIONS=$WM_OPTIONS"

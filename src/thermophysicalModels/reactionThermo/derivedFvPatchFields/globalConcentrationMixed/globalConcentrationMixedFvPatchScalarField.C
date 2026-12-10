@@ -156,9 +156,9 @@ void Foam::globalConcentrationMixedFvPatchScalarField::updateCoeffs()
 	const volScalarField& alpha1 = this->db().objectRegistry::lookupObject<volScalarField>(alphaName_);
 
 	const fvPatchField<scalar>& ap = patch().patchField<volScalarField, scalar>(alpha1);
-	scalarField api=ap.patchInternalField(); 
+	scalarField api(ap.patchInternalField()); 
 
-    scalarField lambda = -(1-H_)/(ap+H_*(1-ap))*(ap-api);
+    scalarField lambda(-(1-H_)/(ap+H_*(1-ap))*(ap-api));
 
     valueFraction() = lambda/(lambda + 1);
 

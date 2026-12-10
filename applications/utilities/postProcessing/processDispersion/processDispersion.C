@@ -110,9 +110,9 @@ int main(int argc, char *argv[])
                 dimensionedScalar("clip",dimVolume,0.0)
         );
 
-        volScalarField coordz=mesh.C().component(2);
-        volScalarField coordy=mesh.C().component(1);
-        volScalarField coordx=mesh.C().component(0);
+        volScalarField coordz(mesh.C().component(2));
+        volScalarField coordy(mesh.C().component(1));
+        volScalarField coordx(mesh.C().component(0));
 
 
        forAll(mesh.cells(),j)
@@ -292,7 +292,7 @@ int main(int argc, char *argv[])
 
                 Info << "poro = " << poro.value() << nl << endl;
 
-                volVectorField b = B -sum(eps*B*clip)/sum(eps*clip);//fvc::domainIntegrate(B)/sum(mesh.V());
+                volVectorField b(B -sum(eps*B*clip)/sum(eps*clip));//fvc::domainIntegrate(B)/sum(mesh.V());
                 //volVectorField b = B -fvc::domainIntegrate(B)/sum(mesh.V());
 
 

@@ -108,7 +108,7 @@ void dissolSolidVelocityPointPatchVectorField::updateCoeffs()
 
     const polyMesh& mesh = this->internalField().mesh()();
 
-    vectorField nd = patch().pointNormals();
+    vectorField nd(patch().pointNormals());
 
     //- set-up interpolator
     primitivePatchInterpolation patchInterpolator
@@ -119,11 +119,11 @@ void dissolSolidVelocityPointPatchVectorField::updateCoeffs()
 
     const volScalarField& C = this->db().objectRegistry::lookupObject<volScalarField>(CName_);
     const fvPatchField<scalar>& Cp = C.boundaryField()[patch().index()];
-    scalarField pointValues =
+    scalarField pointValues(
     patchInterpolator.faceToPointInterpolate<scalar>
     (
         Cp
-    );
+    ));
 
 
     Field<vector>::operator=

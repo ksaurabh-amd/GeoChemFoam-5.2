@@ -92,12 +92,12 @@ volScalarField aSurf
 
 dimensionedScalar deltaN = 1e-13/pow(average(mesh.V()), 1.0/3.0);
 
-volVectorField gradEps = fvc::grad(eps);
-surfaceVectorField gradEpsf = fvc::interpolate(gradEps);
-surfaceVectorField nEpsv = -gradEpsf/(mag(gradEpsf) + deltaN);
-surfaceScalarField  nEpsf = nEpsv & mesh.Sf();
+volVectorField gradEps(fvc::grad(eps));
+surfaceVectorField gradEpsf(fvc::interpolate(gradEps));
+surfaceVectorField nEpsv(-gradEpsf/(mag(gradEpsf) + deltaN));
+surfaceScalarField  nEpsf(nEpsv & mesh.Sf());
 
-surfaceScalarField eps_f = upwind<scalar>(mesh, -nEpsf).interpolate(eps);
+surfaceScalarField eps_f(upwind<scalar>(mesh, -nEpsf).interpolate(eps));
 
 aSurf = aI - fvc::div(eps_f*nEpsf)+eps*fvc::div(nEpsf);
 

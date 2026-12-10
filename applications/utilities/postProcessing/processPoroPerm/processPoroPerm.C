@@ -152,9 +152,9 @@ int main(int argc, char *argv[])
                 );
 
 
-                volScalarField coordz=mesh.C().component(2);
-                volScalarField coordy=mesh.C().component(1);
-                volScalarField coordx=mesh.C().component(0);
+                volScalarField coordz(mesh.C().component(2));
+                volScalarField coordy(mesh.C().component(1));
+                volScalarField coordx(mesh.C().component(0));
 
                 forAll(mesh.cells(),j)
                 {
@@ -230,10 +230,10 @@ int main(int argc, char *argv[])
                 if (direction==1) L=y2-y1;
                 if (direction==2) L=z2-z1;
 
-                volScalarField Ud = U.component(direction);
+                volScalarField Ud(U.component(direction));
                 scalar Uavg =  Ud.weightedAverage(clip).value();
                 scalar UD=Uavg*vol/(x2-x1)/(y2-y1)/(z2-z1);
-		volScalarField magU = mag(U);
+		volScalarField magU(mag(U));
 		scalar tau = magU.weightedAverage(clip).value()/(Uavg+1e-30);
 
 
@@ -250,10 +250,10 @@ int main(int argc, char *argv[])
                    label inletPatchID  = mesh.boundaryMesh().findPatchID(inletName);
 
                    const fvPatchVectorField& Uf = U.boundaryField()[inletPatchID];
-                   scalarField Ufd = Uf.component(direction);
+                   scalarField Ufd(Uf.component(direction));
 
                    const fvPatchScalarField& pInlet  = p.boundaryField()[inletPatchID];
-                   scalarField magSfInlet  = pInlet.patch().magSf();
+                   scalarField magSfInlet(pInlet.patch().magSf());
 
                    scalar Q  = gSum(Ufd*magSfInlet);
                    scalar A  = (x2-x1)*(y2-y1)*(z2-z1)/L;
@@ -274,7 +274,7 @@ int main(int argc, char *argv[])
                        << abort(FatalError);
                }
 
-                volScalarField gradRate= fvc::grad(p) & U;
+                volScalarField gradRate(fvc::grad(p) & U);
                 scalar gradP = gradRate.weightedAverage(clip).value();
 
                 scalar dpdz= -gradP/(Uavg+1e-30);
@@ -299,8 +299,8 @@ int main(int argc, char *argv[])
 
                     const fvPatchScalarField& pInlet  = p.boundaryField()[inletPatchID];
                     const fvPatchScalarField& pOutlet = p.boundaryField()[outletPatchID];
-                    scalarField magSfInlet  = pInlet.patch().magSf();
-                    scalarField magSfOutlet = pOutlet.patch().magSf();
+                    scalarField magSfInlet(pInlet.patch().magSf());
+                    scalarField magSfOutlet(pOutlet.patch().magSf());
 
                     dpdz = mag(gSum(pInlet*magSfInlet)/gSum(magSfInlet)-gSum(pOutlet*magSfOutlet)/gSum(magSfOutlet))/L+1e-13;
 
@@ -317,7 +317,7 @@ int main(int argc, char *argv[])
 			Info<< "Pressure drop is calculated by a velocity weighted average viscous force"
                        << endl;
 
-                    volScalarField viscPRate=(nu/eps)*(fvc::laplacian(U) & U)-nu*Kinv*(U & U);
+                    volScalarField viscPRate((nu/eps)*(fvc::laplacian(U) & U)-nu*Kinv*(U & U));
 
                     scalar viscP = viscPRate.weightedAverage(clip).value();
 

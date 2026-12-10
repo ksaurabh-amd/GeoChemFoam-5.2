@@ -1,13 +1,13 @@
 {
-    surfaceScalarField phiR = k*nEpsf;
+    surfaceScalarField phiR(k*nEpsf);
 
-    surfaceScalarField phiREps =
+    surfaceScalarField phiREps(
         fvc::flux
         (
             phiR,
             eps,
             "div(phiR,eps)"
-        );
+        ));
 
 
     R=eps*fvc::div(phiR)-fvc::div(phiREps);

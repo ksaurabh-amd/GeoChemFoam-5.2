@@ -1,5 +1,5 @@
 EXE_INC = \
--fopenmp -DUSE_OPENMP -w
+-fopenmp -DUSE_OPENMP -w -Wno-register
 
 LIB_LIBS = \
 

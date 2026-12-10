@@ -106,9 +106,9 @@ int main(int argc, char *argv[])
 		dimensionedScalar("clip",dimVolume,0.0)
 	);	
 
-	volScalarField coordz=mesh.C().component(2);
-        volScalarField coordy=mesh.C().component(1);
-        volScalarField coordx=mesh.C().component(0);
+	volScalarField coordz(mesh.C().component(2));
+        volScalarField coordy(mesh.C().component(1));
+        volScalarField coordx(mesh.C().component(0));
 
 
 	forAll(mesh.cells(),j) 
@@ -206,8 +206,8 @@ int main(int argc, char *argv[])
 
 		volScalarField& Yi = Y[i];
 		dimensionedScalar HYi = HY[i];
-		volScalarField Y1i = alpha1*Yi/(alpha1+HYi*(1-alpha1));
-		volScalarField Y2i = alpha2*HYi*Yi/(alpha1+HYi*(1-alpha1));
+		volScalarField Y1i(alpha1*Yi/(alpha1+HYi*(1-alpha1)));
+		volScalarField Y2i(alpha2*HYi*Yi/(alpha1+HYi*(1-alpha1)));
 
                 scalarField& vol = clip;
 

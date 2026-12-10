@@ -57,7 +57,7 @@ void Foam::extendedAlgebraicPairGAMGAgglomeration::myagglomerate
 
 
     // Start geometric agglomeration from the given faceWeights
-    scalarField faceWeights = startFaceWeights;
+    scalarField faceWeights(startFaceWeights);
 
     // Agglomerate until the required number of cells in the coarsest level
     // is reached
@@ -86,10 +86,22 @@ void Foam::extendedAlgebraicPairGAMGAgglomeration::myagglomerate
             faceWeights
         );
 
-        if (continueAgglomerating(finalAgglomPtr().size(), nCoarseCells))
+        if
+        (
+            continueAgglomerating
+            (
+                nCellsInCoarsestLevel,
+                finalAgglomPtr().size(),
+                nCoarseCells,
+                fineMesh.comm()
+            )
+        )
         {
             nCells_[nCreatedLevels] = nCoarseCells;
             restrictAddressing_.set(nCreatedLevels, finalAgglomPtr);
+            #ifdef _OPENMP
+            buildFullRestrictAddr(nCreatedLevels);
+            #endif
         }
         else
         {
@@ -130,7 +142,7 @@ void Foam::extendedAlgebraicPairGAMGAgglomeration::myagglomerate
     }
 
     // Shrink the storage of the levels to those created
-    compactLevels(nCreatedLevels);
+    compactLevels(nCreatedLevels, doProcessorAgglomerate);
 }
 
 

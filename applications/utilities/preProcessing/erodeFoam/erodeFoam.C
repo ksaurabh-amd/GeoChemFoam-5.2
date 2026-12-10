@@ -74,9 +74,9 @@ int main(int argc, char *argv[])
 
         #include "epsEqn.H"
 
-        volVectorField gradEps = fvc::grad(eps);
-        surfaceVectorField gradEpsf = fvc::interpolate(gradEps);
-        surfaceVectorField nEpsv = -gradEpsf/(mag(gradEpsf) + deltaN);
+        volVectorField gradEps(fvc::grad(eps));
+        surfaceVectorField gradEpsf(fvc::interpolate(gradEps));
+        surfaceVectorField nEpsv(-gradEpsf/(mag(gradEpsf) + deltaN));
         nEpsf = nEpsv & mesh.Sf();
 
         runTime.write();

@@ -114,9 +114,9 @@ int main(int argc, char *argv[])
                      dimensionedScalar("clip",dimVolume,0.0)
               );
 
-              volScalarField coordz=mesh.C().component(2);
-              volScalarField coordy=mesh.C().component(1);
-              volScalarField coordx=mesh.C().component(0);
+              volScalarField coordz(mesh.C().component(2));
+              volScalarField coordy(mesh.C().component(1));
+              volScalarField coordx(mesh.C().component(0));
 
 
               forAll(mesh.cells(),j)
@@ -159,11 +159,11 @@ int main(int argc, char *argv[])
                 );
 
 
-        scalarField vol = clip.internalField();
+        scalarField vol(clip.internalField());
 
         scalar poro = gSum(eps*vol)/gSum(vol);///(x2-x1)/(y2-y1)/(z2-z1);
 
-        volScalarField a = mag(fvc::grad(eps));
+        volScalarField a(mag(fvc::grad(eps)));
 
         scalar A = gSum(a*vol); 
 

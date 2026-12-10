@@ -1,5 +1,5 @@
 {
-    volScalarField Kc = C*scalar(0)/runTime.deltaT();
+    volScalarField Kc(C*scalar(0)/runTime.deltaT());
 
     Info<< "Solving C  RK4 Equations: ";
 
@@ -10,17 +10,17 @@
         scalar K_Multiplier = scalar(1)/(scalar(3) + scalar(3)*mag(scalar(1) - scalar((i + 1)/2)));
 
 
-        surfaceScalarField phiC =
+        surfaceScalarField phiC(
             fvc::flux
             (
                 phi,
                 C,
                 "div(phi,C)"
-            );
+            ));
 
-        surfaceScalarField mob = mixture.mob()*(scalar(1)-sqr(fvc::interpolate(C)));
+        surfaceScalarField mob(mixture.mob()*(scalar(1)-sqr(fvc::interpolate(C))));
 
-        surfaceScalarField difFlux = -mob*fvc::snGrad(mixture.eta())*mesh.magSf();
+        surfaceScalarField difFlux(-mob*fvc::snGrad(mixture.eta())*mesh.magSf());
 
         volScalarField Cflux
         (

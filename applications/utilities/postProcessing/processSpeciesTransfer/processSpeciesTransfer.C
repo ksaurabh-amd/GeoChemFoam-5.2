@@ -185,9 +185,9 @@ int main(int argc, char *argv[])
                         dimensionedScalar("clip",dimVolume,0.0)
                 );
 
-                volScalarField coordz=mesh.C().component(2);
-                volScalarField coordy=mesh.C().component(1);
-                volScalarField coordx=mesh.C().component(0);
+                volScalarField coordz(mesh.C().component(2));
+                volScalarField coordy(mesh.C().component(1));
+                volScalarField coordx(mesh.C().component(0));
 
 
                forAll(mesh.cells(),j)
@@ -215,7 +215,7 @@ int main(int argc, char *argv[])
 			eps0
 		);
 
-		volScalarField eps2 = 1-eps;
+		volScalarField eps2(1-eps);
 
 
                 bool hasTensorD = IOobject
@@ -265,21 +265,21 @@ int main(int argc, char *argv[])
 
                 scalar Tm = T.weightedAverage(eps2*clip).value();
 
-		surfaceVectorField nf = mesh.Sf()/mesh.magSf();
-		surfaceVectorField gradT = fvc::interpolate(fvc::grad(T));
+		surfaceVectorField nf(mesh.Sf()/mesh.magSf());
+		surfaceVectorField gradT(fvc::interpolate(fvc::grad(T)));
 		gradT = gradT + (fvc::snGrad(T)-(gradT & nf))*nf;
             
-		surfaceVectorField flux = fvc::interpolate(eps)*DT*gradT;
+		surfaceVectorField flux(fvc::interpolate(eps)*DT*gradT);
 		if (hasTensorD || hasTensorD0) flux = fvc::interpolate(eps*(*DPtr)) & gradT;
-                surfaceScalarField phiD = flux & mesh.Sf();
+                surfaceScalarField phiD(flux & mesh.Sf());
 
-                surfaceScalarField epsf = fvc::interpolate(eps);
+                surfaceScalarField epsf(fvc::interpolate(eps));
  
-                volScalarField F = fvc::div(phiD*epsf)-eps*fvc::div(phiD);
+                volScalarField F(fvc::div(phiD*epsf)-eps*fvc::div(phiD));
 
                 scalar ST = F.weightedAverage(clip).value();
 
-                volScalarField gEps = mag(fvc::grad(eps));
+                volScalarField gEps(mag(fvc::grad(eps)));
 
                 scalar A = gEps.weightedAverage(clip).value();
 

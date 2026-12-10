@@ -157,9 +157,9 @@ int main(int argc, char *argv[])
                 );
 
 
-                volScalarField coordz=mesh.C().component(2);
-                volScalarField coordy=mesh.C().component(1);
-                volScalarField coordx=mesh.C().component(0);
+                volScalarField coordz(mesh.C().component(2));
+                volScalarField coordy(mesh.C().component(1));
+                volScalarField coordx(mesh.C().component(0));
 
                 forAll(mesh.cells(),j)
                 {
@@ -256,12 +256,12 @@ int main(int argc, char *argv[])
 
                 poro = eps.weightedAverage(clip).value()*vol/(x2-x1)/(y2-y1)/(z2-z1);
 
-                volScalarField Jd = J.component(direction);
+                volScalarField Jd(J.component(direction));
                 scalar Javg =  Jd.weightedAverage(clip).value();
                 scalar JD   = Javg*vol/(x2-x1)/(y2-y1)/(z2-z1);
 
 
-                volScalarField gradRate= fvc::grad(T) & J;
+                volScalarField gradRate(fvc::grad(T) & J);
                 scalar gradR = gradRate.weightedAverage(clip).value();
 
                 scalar dTdz= gradR/Javg;
@@ -286,8 +286,8 @@ int main(int argc, char *argv[])
 
                     const fvPatchScalarField& TInlet  = T.boundaryField()[inletPatchID];
                     const fvPatchScalarField& TOutlet = T.boundaryField()[outletPatchID];
-                    scalarField magSfInlet  = TInlet.patch().magSf();
-                    scalarField magSfOutlet = TOutlet.patch().magSf();
+                    scalarField magSfInlet(TInlet.patch().magSf());
+                    scalarField magSfOutlet(TOutlet.patch().magSf());
 
                     dTdz = mag(gSum(TInlet*magSfInlet)/gSum(magSfInlet)-gSum(TOutlet*magSfOutlet)/gSum(magSfOutlet))/L+1e-13;
                 }

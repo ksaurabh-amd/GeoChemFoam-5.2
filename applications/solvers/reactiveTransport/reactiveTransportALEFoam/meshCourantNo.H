@@ -4,8 +4,8 @@ scalar meanMeshCoNum = 0.0;
 
 if (mesh.moving() && mesh.nInternalFaces())
 {
-    surfaceScalarField SfUfbyDelta =
-        mesh.surfaceInterpolation::deltaCoeffs()*mag(mesh.phi());
+    surfaceScalarField SfUfbyDelta(
+        mesh.surfaceInterpolation::deltaCoeffs()*mag(mesh.phi()));
 
     meshCoNum = max(SfUfbyDelta/mesh.magSf())
         .value()*runTime.deltaT().value();

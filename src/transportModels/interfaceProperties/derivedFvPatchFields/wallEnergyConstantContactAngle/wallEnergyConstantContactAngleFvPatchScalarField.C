@@ -122,7 +122,7 @@ void Foam::wallEnergyConstantContactAngleFvPatchScalarField::updateCoeffs()
 
     scalar b1 = cos(theta);
 
-    scalarField Cp = *this;
+    scalarField Cp(*this);
 
     Info << eps_ << endl;
 

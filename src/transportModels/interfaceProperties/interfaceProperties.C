@@ -102,7 +102,7 @@ void Foam::interfaceProperties::calculateK()
     const surfaceVectorField& Sf = mesh.Sf();
 
     //init alpha smoothed
-    volScalarField alpha1s = alpha1_;
+    volScalarField alpha1s(alpha1_);
 
     // smooth alpha1 by successive interpolation to face and cell
     // Raeini's thesis, equation (2.14)
@@ -180,10 +180,10 @@ void Foam::interfaceProperties::calculatePhic()
 
     alpha_pc.correctBoundaryConditions();
 
-    surfaceScalarField deltasf = fvc::snGrad(alpha_pc);
+    surfaceScalarField deltasf(fvc::snGrad(alpha_pc));
 
     //surface tension force
-    surfaceScalarField stf = fvc::interpolate(sigmaK())*deltasf;
+    surfaceScalarField stf(fvc::interpolate(sigmaK())*deltasf);
 
 
     //surface tension force flux

@@ -51,8 +51,8 @@ int main(int argc, char *argv[])
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
     Info<< "\nCalculating temperature distribution\n" << endl;
-    volScalarField c= eps+(1-eps)*cs;
-    surfaceScalarField D= fvc::interpolate(eps*DTf+(1-eps)*DTs);
+    volScalarField c(eps+(1-eps)*cs);
+    surfaceScalarField D(fvc::interpolate(eps*DTf+(1-eps)*DTs));
     if (diffusionModel=="arithmetic")
     {
         //nothing to do

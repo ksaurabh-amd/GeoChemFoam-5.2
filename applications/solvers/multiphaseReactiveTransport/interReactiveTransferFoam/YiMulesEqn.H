@@ -10,31 +10,31 @@
     basicTwoPhaseMultiComponentTransportMixture& speciesMixture =pSpeciesMixture();
     const speciesTable& solutionSpecies = speciesMixture.species();
 
-    surfaceScalarField phiComp = fvc::flux
+    surfaceScalarField phiComp(fvc::flux
     (
         -fvc::flux(-phir, alpha2, alpharScheme),
         alpha1,
         alpharScheme
-    );
+    ));
 
     forAll(solutionSpecies, i)
     {
         volScalarField& Yi = speciesMixture.Y(i);
 
         //compute diffusion coefficient
-        surfaceScalarField D = speciesMixture.DmY(i);
+        surfaceScalarField D(speciesMixture.DmY(i));
         
         //calculate Henry's transfer flux
-        surfaceScalarField phiH = speciesMixture.phiH(i);
-        surfaceScalarField phiHUp = speciesMixture.phiHUp(i);
-        surfaceScalarField phiHDown = speciesMixture.phiHDown(i);
+        surfaceScalarField phiH(speciesMixture.phiH(i));
+        surfaceScalarField phiHUp(speciesMixture.phiHUp(i));
+        surfaceScalarField phiHDown(speciesMixture.phiHDown(i));
 
-        scalar maxYi = max(gMax(Yi.oldTime()),gMax(Yi.oldTime().boundaryField()))+1e-30;
+        scalar maxYi = Foam::max(gMax(Yi.oldTime()),gMax(Yi.oldTime().boundaryField()))+1e-30;
 
         Yi.oldTime() == Yi.oldTime()/maxYi;
         Yi == Yi/maxYi;
          
-        surfaceScalarField phiDY = -D*fvc::snGrad(Yi)*mesh.magSf();
+        surfaceScalarField phiDY(-D*fvc::snGrad(Yi)*mesh.magSf());
 
         if (phiHScheme == "Gauss linear") phiDY += fvc::flux(phiH,Yi,"div(phiH,Yi)");
         else if (phiHScheme == "Gauss upwind")
@@ -49,7 +49,7 @@
                             << abort(FatalError);
         }
 
-        volScalarField SpY = -fvc::div(phiDY);
+        volScalarField SpY(-fvc::div(phiDY));
 
         tmp<surfaceScalarField> tYiPhi1Un
         (
@@ -63,7 +63,7 @@
         );
 
         {
-            surfaceScalarField YiPhi10 = tYiPhi1Un;
+            surfaceScalarField YiPhi10(tYiPhi1Un);
 
             MULES::explicitSolve
             (

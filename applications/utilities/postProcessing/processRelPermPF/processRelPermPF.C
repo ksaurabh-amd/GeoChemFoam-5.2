@@ -146,8 +146,8 @@ int main(int argc, char *argv[])
             mixture.muf()
         );
 
-        volScalarField UD=U.component(direction);
-        volScalarField viscPRate=(fvc::laplacian(muEff,U) & U);
+        volScalarField UD(U.component(direction));
+        volScalarField viscPRate((fvc::laplacian(muEff,U) & U));
 
 
 
@@ -165,9 +165,9 @@ int main(int argc, char *argv[])
             dimensionedScalar("clip",dimVolume,0.0)
         );    
 
-        volScalarField coordz=mesh.C().component(2);
-        volScalarField coordy=mesh.C().component(1);
-        volScalarField coordx=mesh.C().component(0);
+        volScalarField coordz(mesh.C().component(2));
+        volScalarField coordy(mesh.C().component(1));
+        volScalarField coordx(mesh.C().component(0));
 
         forAll(mesh.cells(),j)
         {

@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
             p == p.oldTime();
             forAll(solutionSpecies,i)
             {
-                volScalarField Yi = speciesMixture.Y(i);
+                volScalarField Yi(speciesMixture.Y(i));
                 Yi == Yi.oldTime(); 
             }
         }
